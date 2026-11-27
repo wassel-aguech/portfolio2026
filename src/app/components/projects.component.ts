@@ -10,7 +10,7 @@ import { PROJECTS } from '../data/portfolio-data';
   <section id="projects" style="background:rgba(255,255,255,.02);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)">
   <div class="container">
     <div class="sec-head"><div class="badge"><span class="dot"></span> Projects</div>
-    <h2>Featured <span>work</span></h2><p class="sub">Filter by stack. All projects are Docker-ready with clean README.</p></div>
+    <h2>Featured <span>work</span></h2><p class="sub">3 real projects from my CV — filter by stack.</p></div>
     <div class="filter-row">
       <button *ngFor="let c of cats" [class.active]="filter===c" (click)="filter=c">{{ c }}</button>
     </div>
@@ -33,7 +33,7 @@ import { PROJECTS } from '../data/portfolio-data';
 export class ProjectsComponent {
   projects = PROJECTS;
   filter = 'All';
-  cats = ['All', 'Full-Stack', 'Frontend', 'Backend', 'AI', 'DevOps'];
+  cats = ['All', 'Full-Stack', 'Frontend'];
   filtered() {
     return this.filter === 'All' ? this.projects : this.projects.filter(p => p.category === this.filter);
   }
