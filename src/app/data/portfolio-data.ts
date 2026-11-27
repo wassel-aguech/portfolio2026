@@ -23,9 +23,9 @@ export const PROFILE = {
 
 export const PROJECTS: Project[] = [
   {
-    title: 'E-Commerce Platform',
-    desc: 'Full-stack shop with Spring Boot REST API, JWT auth, Stripe payments and Angular storefront. Dockerized with CI/CD.',
-    tech: ['Spring Boot', 'Angular', 'PostgreSQL', 'Docker'],
+    title: 'Tunisie Déco — E-commerce Platform',
+    desc: 'Plateforme e-commerce Full Stack : gestion utilisateurs, authentification et autorisation par rôles, panier, commandes, ventes, profils et historique d\'achats. Fév. 2025.',
+    tech: ['Angular', 'Spring Boot', 'Spring Security', 'SQL'],
     emoji: '🛒',
     gradient: 'linear-gradient(135deg,#00e5a0,#00b8ff)',
     github: 'https://github.com/wassel-aguech',
@@ -33,54 +33,24 @@ export const PROJECTS: Project[] = [
     category: 'Full-Stack'
   },
   {
-    title: 'TaskFlow AI Assistant',
-    desc: 'AI-assisted productivity app: Angular frontend + Spring AI backend, vector search, chat + task automation.',
-    tech: ['Angular', 'Spring AI', 'OpenAI', 'Redis'],
-    emoji: '🤖',
+    title: 'WasselTech — Tech Blog + Chatbot',
+    desc: 'Plateforme de blog technologique à API REST : interface dynamique, chatbot intelligent d\'assistance informatique et communication temps réel via WebSocket. Sept. 2026.',
+    tech: ['Angular', 'Spring Boot', 'WebSocket', 'REST API'],
+    emoji: '💡',
     gradient: 'linear-gradient(135deg,#a78bfa,#00b8ff)',
-    github: 'https://github.com/wassel-aguech',
-    demo: '#',
-    category: 'AI'
-  },
-  {
-    title: 'Banking Dashboard',
-    desc: 'Secure banking admin with role-based access, charts, PDF reports, microservices & Kubernetes ready.',
-    tech: ['Java', 'Spring Security', 'Angular', 'MySQL'],
-    emoji: '🏦',
-    gradient: 'linear-gradient(135deg,#ff9f43,#ff5e7a)',
     github: 'https://github.com/wassel-aguech',
     demo: '#',
     category: 'Full-Stack'
   },
   {
-    title: 'DevOps Monitor',
-    desc: 'Docker container monitoring with real-time logs, alerts and Angular dashboard. Prometheus + Grafana.',
-    tech: ['Docker', 'Angular', 'Spring Boot', 'Prometheus'],
-    emoji: '🐳',
-    gradient: 'linear-gradient(135deg,#00b8ff,#004cff)',
-    github: 'https://github.com/wassel-aguech',
-    demo: '#',
-    category: 'DevOps'
-  },
-  {
-    title: 'Restaurant Booking',
-    desc: 'Table reservation PWA with calendar, QR check-in, multilingual FR/AR/EN and push notifications.',
-    tech: ['Angular', 'Firebase', 'PWA', 'TypeScript'],
-    emoji: '🍽️',
-    gradient: 'linear-gradient(135deg,#00e5a0,#a3e635)',
+    title: 'SuperWassel — Online Games Platform',
+    desc: 'Plateforme web interactive de jeux 2D et 3D : interfaces dynamiques, mécanismes d\'interaction, navigation et lancement des jeux. Nov. 2026.',
+    tech: ['HTML5', 'CSS3', 'JavaScript'],
+    emoji: '🎮',
+    gradient: 'linear-gradient(135deg,#ff9f43,#ff5e7a)',
     github: 'https://github.com/wassel-aguech',
     demo: '#',
     category: 'Frontend'
-  },
-  {
-    title: 'Portfolio API',
-    desc: 'Headless CMS + REST API for portfolio content, contact messages and blog with Spring Boot + Swagger.',
-    tech: ['Spring Boot', 'MongoDB', 'Swagger', 'JWT'],
-    emoji: '⚡',
-    gradient: 'linear-gradient(135deg,#f472b6,#a78bfa)',
-    github: 'https://github.com/wassel-aguech',
-    demo: '#',
-    category: 'Backend'
   }
 ];
 
@@ -97,22 +67,28 @@ export const SKILLS = [
 
 export const EXPERIENCE = [
   {
-    role: 'Full-Stack Developer — Freelance',
-    period: '2024 — Present',
-    desc: 'Building SaaS, e-commerce and dashboards for clients with Angular + Spring Boot. Docker deployments, AI-assisted delivery 2x faster.',
-    tags: ['Angular', 'Spring Boot', 'Docker']
+    role: 'Formateur en développement web — AllTest Consulting, Tunis',
+    period: 'Janv. 2025 — Nov. 2025',
+    desc: 'Formations Front-End (HTML, CSS, JavaScript, Bootstrap, Angular) et Back-End (Java, Spring Boot). API REST, SQL / NoSQL, algorithmique et encadrement de projets Full Stack Angular + Spring Boot.',
+    tags: ['Angular', 'Spring Boot', 'Java']
   },
   {
-    role: 'Java Backend Developer — Internship',
-    period: '2023 — 2024',
-    desc: 'Developed REST microservices, JWT security, JPA/Hibernate optimization, unit tests with JUnit + Mockito.',
-    tags: ['Java', 'Spring Security', 'JUnit']
+    role: 'Stagiaire développeur web — GauravGo Games Technologies, Inde (Remote)',
+    period: 'Août 2025 — Sept. 2025',
+    desc: 'Portfolio personnel avec Angular et TypeScript : interface responsive, composants réutilisables, sections Présentation, Compétences, Projets et Contact.',
+    tags: ['Angular', 'TypeScript', 'Responsive UI']
   },
   {
-    role: 'Frontend Developer — Projects',
-    period: '2022 — 2023',
-    desc: 'Built 15+ responsive UIs, PWA, RxJS state management, Figma to Angular pixel-perfect integration.',
-    tags: ['TypeScript', 'RxJS', 'Figma']
+    role: 'Développeur Full Stack (Stage Master) — KFY, Tunis',
+    period: 'Janv. 2019 — Juil. 2019',
+    desc: 'Application web de gestion d\'école primaire : Front Angular, Back Java Spring Boot. Modules enseignants, élèves, classes, devoirs, salles, emplois du temps. Base SQL et API REST intégrées et testées.',
+    tags: ['Angular', 'Spring Boot', 'SQL']
+  },
+  {
+    role: 'Développeur C# (Stage Licence) — Form@net, Sfax',
+    period: 'Janv. 2014 — Juin 2014',
+    desc: 'Application Desktop de gestion budgétaire en C# : budgets, dépenses, opérations financières. Base SQL Server, tests et validation fonctionnelle.',
+    tags: ['C#', 'SQL Server']
   }
 ];
 
