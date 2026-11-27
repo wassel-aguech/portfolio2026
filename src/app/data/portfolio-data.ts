@@ -55,14 +55,15 @@ export const PROJECTS: Project[] = [
 ];
 
 export const SKILLS = [
-  { name: 'Java / Spring Boot', level: 90, icon: '☕' },
+  { name: 'Java / Spring Boot / Security', level: 90, icon: '☕' },
   { name: 'Angular / TypeScript', level: 88, icon: '🅰️' },
-  { name: 'HTML / CSS / JS', level: 92, icon: '🎨' },
-  { name: 'PostgreSQL / MySQL', level: 82, icon: '🗄️' },
-  { name: 'Docker / CI-CD', level: 80, icon: '🐳' },
-  { name: 'Git / GitHub', level: 90, icon: '🌿' },
-  { name: 'REST / Microservices', level: 85, icon: '🔗' },
-  { name: 'AI-Assisted Dev', level: 87, icon: '🤖' }
+  { name: 'HTML5 / CSS3 / Bootstrap', level: 92, icon: '🎨' },
+  { name: 'JavaScript / REST API / WebSocket', level: 86, icon: '🔗' },
+  { name: 'SQL / SQL Server / NoSQL', level: 82, icon: '🗄️' },
+  { name: 'C / C++ / C#', level: 75, icon: '💻' },
+  { name: 'Git / GitHub / Postman', level: 90, icon: '🌿' },
+  { name: 'Docker / VS Code / IntelliJ', level: 80, icon: '🐳' },
+  { name: 'AI-Assisted Dev / Claude Code', level: 87, icon: '🤖' }
 ];
 
 export const EXPERIENCE = [
