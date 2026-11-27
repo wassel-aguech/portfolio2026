@@ -5,7 +5,6 @@ import { AboutComponent } from './components/about.component';
 import { SkillsComponent } from './components/skills.component';
 import { ExperienceComponent } from './components/experience.component';
 import { ProjectsComponent } from './components/projects.component';
-import { TestimonialsComponent } from './components/testimonials.component';
 import { BlogComponent } from './components/blog.component';
 import { ContactComponent } from './components/contact.component';
 import { FooterComponent } from './components/footer.component';
@@ -15,7 +14,7 @@ import { FooterComponent } from './components/footer.component';
   standalone: true,
   imports: [
     NavbarComponent, HeroComponent, AboutComponent, SkillsComponent,
-    ExperienceComponent, ProjectsComponent, TestimonialsComponent,
+    ExperienceComponent, ProjectsComponent,
     BlogComponent, ContactComponent, FooterComponent
   ],
   template: `
@@ -26,7 +25,6 @@ import { FooterComponent } from './components/footer.component';
       <app-skills />
       <app-experience />
       <app-projects />
-      <app-testimonials />
       <app-blog />
       <app-contact />
     </main>
