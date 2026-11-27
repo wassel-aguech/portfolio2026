@@ -23,8 +23,8 @@ export const PROFILE = {
 
 export const PROJECTS: Project[] = [
   {
-    title: 'Tunisie Déco — E-commerce Platform',
-    desc: 'Plateforme e-commerce Full Stack : gestion utilisateurs, authentification et autorisation par rôles, panier, commandes, ventes, profils et historique d\'achats. Fév. 2025.',
+    title: 'Tunisie Déco — E-commerce Platform | Fév. 2025',
+    desc: 'Plateforme e-commerce Full Stack : gestion utilisateurs, authentification et autorisation par rôles, panier, commandes, ventes, profils utilisateurs et suivi historique d\'achats.'
     tech: ['Angular', 'Spring Boot', 'Spring Security', 'SQL'],
     emoji: '🛒',
     gradient: 'linear-gradient(135deg,#00e5a0,#00b8ff)',
@@ -33,8 +33,8 @@ export const PROJECTS: Project[] = [
     category: 'Full-Stack'
   },
   {
-    title: 'WasselTech — Tech Blog + Chatbot',
-    desc: 'Plateforme de blog technologique à API REST : interface dynamique, chatbot intelligent d\'assistance informatique et communication temps réel via WebSocket. Sept. 2026.',
+    title: 'WasselTech — Blog technologique | Sept. 2026',
+    desc: 'Plateforme blog techno à API REST : interface dynamique, chatbot intelligent d\'assistance informatique, communication temps réel via WebSocket.'
     tech: ['Angular', 'Spring Boot', 'WebSocket', 'REST API'],
     emoji: '💡',
     gradient: 'linear-gradient(135deg,#a78bfa,#00b8ff)',
@@ -43,8 +43,8 @@ export const PROJECTS: Project[] = [
     category: 'Full-Stack'
   },
   {
-    title: 'SuperWassel — Online Games Platform',
-    desc: 'Plateforme web interactive de jeux 2D et 3D : interfaces dynamiques, mécanismes d\'interaction, navigation et lancement des jeux. Nov. 2026.',
+    title: 'SuperWassel — Jeux en ligne | Nov. 2026',
+    desc: 'Plateforme web interactive 2D et 3D : interfaces dynamiques, mécanismes d\'interaction avec les jeux, navigation et lancement des jeux.'
     tech: ['HTML5', 'CSS3', 'JavaScript'],
     emoji: '🎮',
     gradient: 'linear-gradient(135deg,#ff9f43,#ff5e7a)',
