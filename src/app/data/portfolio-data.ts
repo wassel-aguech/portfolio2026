@@ -24,7 +24,7 @@ export const PROFILE = {
 export const PROJECTS: Project[] = [
   {
     title: 'Tunisie Déco — E-commerce Platform | Fév. 2025',
-    desc: 'Plateforme e-commerce Full Stack : gestion utilisateurs, authentification et autorisation par rôles, panier, commandes, ventes, profils utilisateurs et suivi historique d\'achats.'
+    desc: 'Plateforme e-commerce Full Stack : gestion utilisateurs, authentification et autorisation par rôles, panier, commandes, ventes, profils utilisateurs et suivi historique d\'achats.',
     tech: ['Angular', 'Spring Boot', 'Spring Security', 'SQL'],
     emoji: '🛒',
     gradient: 'linear-gradient(135deg,#00e5a0,#00b8ff)',
@@ -34,7 +34,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'WasselTech — Blog technologique | Sept. 2026',
-    desc: 'Plateforme blog techno à API REST : interface dynamique, chatbot intelligent d\'assistance informatique, communication temps réel via WebSocket.'
+    desc: 'Plateforme blog techno à API REST : interface dynamique, chatbot intelligent d\'assistance informatique, communication temps réel via WebSocket.',
     tech: ['Angular', 'Spring Boot', 'WebSocket', 'REST API'],
     emoji: '💡',
     gradient: 'linear-gradient(135deg,#a78bfa,#00b8ff)',
@@ -44,7 +44,7 @@ export const PROJECTS: Project[] = [
   },
   {
     title: 'SuperWassel — Jeux en ligne | Nov. 2026',
-    desc: 'Plateforme web interactive 2D et 3D : interfaces dynamiques, mécanismes d\'interaction avec les jeux, navigation et lancement des jeux.'
+    desc: 'Plateforme web interactive 2D et 3D : interfaces dynamiques, mécanismes d\'interaction avec les jeux, navigation et lancement des jeux.',
     tech: ['HTML5', 'CSS3', 'JavaScript'],
     emoji: '🎮',
     gradient: 'linear-gradient(135deg,#ff9f43,#ff5e7a)',
