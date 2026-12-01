@@ -104,3 +104,60 @@ export const POSTS = [
   { title: 'Dockerize your Java + Angular app in 10 minutes', date: 'Oct 2026', read: '8 min', emoji: '🐳', tag: 'DevOps' },
   { title: 'How I code 2x faster with AI (without losing quality)', date: 'Sep 2026', read: '5 min', emoji: '🤖', tag: 'AI' }
 ];
+
+export const EDUCATION = [
+  {
+    degree: { fr: "Master en génie logiciel et développement rapide d'applications", en: 'Master in Software Engineering and Rapid Application Development' },
+    school: 'ISET Sousse',
+    location: { fr: 'Sousse, Tunisie', en: 'Sousse, Tunisia' },
+    period: { fr: 'Sept. 2025 — Juil. 2027', en: 'Sep. 2025 — Jul. 2027' },
+    current: true
+  },
+  {
+    degree: { fr: 'Master en génie logiciel', en: 'Master in Software Engineering' },
+    school: 'Université fédérale de Kazan',
+    location: { fr: 'Kazan, Russie', en: 'Kazan, Russia' },
+    period: { fr: 'Sept. 2015 — Juil. 2019', en: 'Sep. 2015 — Jul. 2019' }
+  },
+  {
+    degree: { fr: "Licence appliquée en technologies de l'informatique", en: 'Applied Bachelor in Information Technology' },
+    school: 'ISET Sfax',
+    location: { fr: 'Sfax, Tunisie', en: 'Sfax, Tunisia' },
+    period: { fr: 'Sept. 2011 — Juin 2014', en: 'Sep. 2011 — Jun. 2014' }
+  }
+];
+
+export const CERTIFICATIONS = [
+  {
+    org: 'Five Points',
+    title: { fr: 'Formation professionnelle Développeur Web Java Full Stack (Front-End, algorithmique, Java, POO, Spring Boot, SQL, projet Full Stack Angular + Spring Boot)', en: 'Professional training Java Full Stack Web Developer (Front-End, algorithms, Java, OOP, Spring Boot, SQL, Angular + Spring Boot Full Stack project)' },
+    year: '2022 — 2023'
+  },
+  {
+    org: 'Anthropic',
+    title: { fr: 'Claude Code 101 et Claude Code in Action', en: 'Claude Code 101 and Claude Code in Action' },
+    year: '2026'
+  },
+  {
+    org: 'Sololearn / freeCodeCamp / DataCamp / IBM / Udemy',
+    title: { fr: 'HTML/CSS/Bootstrap, Java/Spring Boot, Angular, JavaScript/TypeScript', en: 'HTML/CSS/Bootstrap, Java/Spring Boot, Angular, JavaScript/TypeScript' },
+    year: '2024'
+  },
+  {
+    org: 'Google',
+    title: { fr: 'Marketing digital', en: 'Digital Marketing' },
+    year: '2022'
+  },
+  {
+    org: 'Université fédérale de Kazan',
+    title: { fr: 'Langue russe', en: 'Russian language' },
+    year: '2016'
+  }
+];
+
+export const LANGUAGES = [
+  { name: { fr: 'Arabe', en: 'Arabic' }, level: { fr: 'Langue maternelle', en: 'Native' } },
+  { name: { fr: 'Français', en: 'French' }, level: { fr: 'Courant', en: 'Fluent' } },
+  { name: { fr: 'Russe', en: 'Russian' }, level: { fr: 'Courant', en: 'Fluent' } },
+  { name: { fr: 'Anglais', en: 'English' }, level: { fr: 'Intermédiaire', en: 'Intermediate' } }
+];
