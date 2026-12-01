@@ -1,0 +1,67 @@
+import { Component, inject } from '@angular/core';
+import { CERTIFICATIONS, EDUCATION, LANGUAGES } from '../data/portfolio-data';
+import { TranslationService } from '../i18n/translation.service';
+
+@Component({
+  selector: 'app-education',
+  standalone: true,
+  template: `
+    <section id="education">
+      <div class="container">
+        <div class="sec-head">
+          <div class="badge"><span class="dot"></span> {{ ui().education.eyebrow }}</div>
+          <h2>{{ ui().education.title }} <span>{{ ui().education.titleAccent }}</span></h2>
+          <p class="sub">{{ ui().education.subtitle }}</p>
+        </div>
+
+        <div class="edu-grid">
+          <div class="card">
+            <h3>{{ ui().education.educationTitle }}</h3>
+            @for (item of education; track item.school) {
+              <div class="edu-item">
+                <div class="edu-head">
+                  <b>{{ i18n.l(item.degree) }}</b>
+                  @if (item.current) {
+                    <span class="chip">{{ ui().education.current }}</span>
+                  }
+                </div>
+                <p>{{ item.school }}, {{ i18n.l(item.location) }}</p>
+                <span class="mono">{{ i18n.l(item.period) }}</span>
+              </div>
+            }
+          </div>
+
+          <div class="card">
+            <h3>{{ ui().education.certificationsTitle }}</h3>
+            @for (cert of certifications; track cert.title.fr) {
+              <div class="cert-item">
+                <b>{{ cert.org }}</b>
+                <p>{{ i18n.l(cert.title) }}</p>
+                <span class="mono">{{ cert.year }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="card languages-card">
+          <h3>{{ ui().education.languagesTitle }}</h3>
+          <div class="lang-list">
+            @for (lang of languages; track lang.name.fr) {
+              <div>
+                <b>{{ i18n.l(lang.name) }}</b>
+                <span>{{ i18n.l(lang.level) }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+  `
+})
+export class EducationComponent {
+  readonly education = EDUCATION;
+  readonly certifications = CERTIFICATIONS;
+  readonly languages = LANGUAGES;
+  readonly i18n = inject(TranslationService);
+  readonly ui = this.i18n.ui;
+}
