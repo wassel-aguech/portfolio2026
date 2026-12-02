@@ -16,7 +16,7 @@ import { PROJECTS } from '../data/portfolio-data';
     </div>
     <div class="projects">
       <div class="card" *ngFor="let pr of filtered()">
-        <div class="proj-img" [style.background]="pr.gradient">{{ pr.emoji }}</div>
+        <div class="proj-img"><img [src]="pr.image" [alt]="pr.title" loading="lazy" /></div>
         <span class="mono" style="font-size:.75rem;color:#00e5a0">{{ pr.category }}</span>
         <h3 style="margin:6px 0">{{ pr.title }}</h3>
         <p style="color:#9aa3c7;font-size:.92rem">{{ pr.desc }}</p>
