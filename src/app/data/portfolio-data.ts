@@ -4,6 +4,7 @@ export interface Project {
   tech: string[];
   emoji: string;
   gradient: string;
+  image: string;
   github: string;
   demo: string;
   category: string;
@@ -28,6 +29,7 @@ export const PROJECTS: Project[] = [
     tech: ['Angular', 'Spring Boot', 'Spring Security', 'SQL'],
     emoji: '🛒',
     gradient: 'linear-gradient(135deg,#00e5a0,#00b8ff)',
+    image: 'assets/tunisiedeco.jpg',
     github: 'https://github.com/wassel-aguech',
     demo: '#',
     category: 'Full-Stack'
@@ -38,6 +40,7 @@ export const PROJECTS: Project[] = [
     tech: ['Angular', 'Spring Boot', 'WebSocket', 'REST API'],
     emoji: '💡',
     gradient: 'linear-gradient(135deg,#a78bfa,#00b8ff)',
+    image: 'assets/wasseltech.png',
     github: 'https://github.com/wassel-aguech',
     demo: '#',
     category: 'Full-Stack'
@@ -48,6 +51,7 @@ export const PROJECTS: Project[] = [
     tech: ['HTML5', 'CSS3', 'JavaScript'],
     emoji: '🎮',
     gradient: 'linear-gradient(135deg,#ff9f43,#ff5e7a)',
+    image: 'assets/superwassel.png',
     github: 'https://github.com/wassel-aguech',
     demo: '#',
     category: 'Frontend'
