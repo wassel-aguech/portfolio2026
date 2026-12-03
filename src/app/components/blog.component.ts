@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { POSTS } from '../data/portfolio-data';
+import { TranslationService } from '../i18n/translation.service';
 
 @Component({
   selector: 'app-blog',
@@ -10,19 +11,23 @@ import { POSTS } from '../data/portfolio-data';
   template: `
   <section id="blog" style="background:rgba(255,255,255,.02);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)">
   <div class="container">
-    <div class="sec-head"><div class="badge"><span class="dot"></span> Blog</div>
-    <h2>Latest <span>articles</span></h2><p class="sub">I share what I learn about Java, Angular & AI.</p></div>
+    <div class="sec-head"><div class="badge"><span class="dot"></span> {{ ui().blog.eyebrow }}</div>
+    <h2>{{ ui().blog.title }} <span>{{ ui().blog.titleAccent }}</span></h2><p class="sub">{{ ui().blog.subtitle }}</p></div>
     <div class="posts">
       <div class="card" *ngFor="let b of posts">
         <div style="font-size:2.4rem">{{ b.emoji }}</div>
         <span class="chip purple" style="margin-top:12px;display:inline-block">{{ b.tag }}</span>
-        <h3 style="margin:10px 0">{{ b.title }}</h3>
-        <p class="mono" style="color:#9aa3c7;font-size:.82rem">{{ b.date }} • {{ b.read }} read</p>
-        <p style="color:#9aa3c7;font-size:.9rem;margin-top:8px">{{ b.excerpt }}</p>
-        <a [routerLink]="['/article', b.slug]" style="color:#00e5a0;font-weight:700;text-decoration:none;display:inline-block;margin-top:10px">Read article →</a>
+        <h3 style="margin:10px 0">{{ i18n.l(b.title) }}</h3>
+        <p class="mono" style="color:#9aa3c7;font-size:.82rem">{{ b.date }} • {{ i18n.l(b.read) }}</p>
+        <p style="color:#9aa3c7;font-size:.9rem;margin-top:8px">{{ i18n.l(b.excerpt) }}</p>
+        <a [routerLink]="['/article', b.slug]" style="color:#00e5a0;font-weight:700;text-decoration:none;display:inline-block;margin-top:10px">{{ ui().blog.readArticle }}</a>
       </div>
     </div>
   </div></section>
   `
 })
-export class BlogComponent { posts = POSTS; }
+export class BlogComponent {
+  posts = POSTS;
+  readonly i18n = inject(TranslationService);
+  readonly ui = this.i18n.ui;
+}
