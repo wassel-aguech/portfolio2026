@@ -1,8 +1,10 @@
-import { Component, HostListener, OnInit, inject } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, effect, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { Meta, Title } from '@angular/platform-browser';
 import { POSTS, BlogPost } from '../data/portfolio-data';
 import { TranslationService } from '../i18n/translation.service';
+import { UI } from '../i18n/translations';
 
 @Component({
   selector: 'app-article-details',
@@ -57,8 +59,10 @@ import { TranslationService } from '../i18n/translation.service';
     style="position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(0,229,160,.4);background:#0b1020;color:#00e5a0;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:50">↑</button>
   `
 })
-export class ArticleDetailsComponent implements OnInit {
+export class ArticleDetailsComponent implements OnInit, OnDestroy {
   private route = inject(ActivatedRoute);
+  private title = inject(Title);
+  private meta = inject(Meta);
   readonly i18n = inject(TranslationService);
   readonly ui = this.i18n.ui;
 
@@ -67,6 +71,14 @@ export class ArticleDetailsComponent implements OnInit {
   copied = false;
   showTop = false;
 
+  constructor() {
+    // Re-génère les metas quand la langue change (FR/EN)
+    effect(() => {
+      this.i18n.locale();
+      if (this.article) this.updateSeo();
+    });
+  }
+
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
       const slug = params.get('slug');
@@ -74,13 +86,59 @@ export class ArticleDetailsComponent implements OnInit {
       this.others = POSTS.filter(p => p.slug !== slug).slice(0, 2);
       this.copied = false;
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      this.updateSeo();
     });
+  }
+
+  ngOnDestroy(): void {
+    // Restaure les metas par défaut du portfolio
+    const locale = this.i18n.locale();
+    const def = UI[locale].meta;
+    this.title.setTitle(def.title);
+    this.meta.updateTag({ name: 'description', content: def.description });
+    this.meta.updateTag({ property: 'og:title', content: def.title });
+    this.meta.updateTag({ property: 'og:description', content: def.description });
+    this.meta.updateTag({ property: 'og:type', content: 'website' });
+  }
+
+  private updateSeo(): void {
+    if (!this.article) {
+      this.title.setTitle(this.ui().article.notFoundTitle);
+      return;
+    }
+    const t = this.i18n.l(this.article.title);
+    const d = this.i18n.l(this.article.excerpt);
+    const url = typeof location !== 'undefined' ? location.href : '';
+    const img = typeof location !== 'undefined' ? `${location.origin}/assets/profile.jpg` : 'assets/profile.jpg';
+    const fullTitle = `${t} | Wassel Aguech`;
+
+    this.title.setTitle(fullTitle);
+    this.meta.updateTag({ name: 'description', content: d });
+    // Open Graph (LinkedIn, Facebook)
+    this.meta.updateTag({ property: 'og:title', content: fullTitle });
+    this.meta.updateTag({ property: 'og:description', content: d });
+    this.meta.updateTag({ property: 'og:type', content: 'article' });
+    this.meta.updateTag({ property: 'og:url', content: url });
+    this.meta.updateTag({ property: 'og:image', content: img });
+    this.meta.updateTag({ property: 'og:locale', content: this.i18n.locale() === 'fr' ? 'fr_FR' : 'en_US' });
+    // Twitter
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:title', content: fullTitle });
+    this.meta.updateTag({ name: 'twitter:description', content: d });
+    this.meta.updateTag({ name: 'twitter:image', content: img });
+    // Canonical
+    let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link');
+      link.setAttribute('rel', 'canonical');
+      document.head.appendChild(link);
+    }
+    link.setAttribute('href', url);
   }
 
   get localizedContent(): string[] {
     if (!this.article) return [];
-    const locale = this.i18n.locale();
-    return this.article.content[locale];
+    return this.article.content[this.i18n.locale()];
   }
 
   get pageUrl(): string {
