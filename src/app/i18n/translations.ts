@@ -42,6 +42,18 @@ export interface UiStrings {
   skills: { eyebrow: string; title: string; titleAccent: string; subtitle: string };
   experience: { eyebrow: string; title: string; titleAccent: string; subtitle: string };
   projects: { eyebrow: string; title: string; titleAccent: string; subtitle: string };
+  blog: { eyebrow: string; title: string; titleAccent: string; subtitle: string; readArticle: string };
+  article: {
+    backToArticles: string;
+    backToHome: string;
+    notFoundTitle: string;
+    notFoundText: string;
+    otherArticles: string;
+    share: string;
+    copyLink: string;
+    copied: string;
+    backToTop: string;
+  };
   education: {
     eyebrow: string;
     title: string;
@@ -134,6 +146,24 @@ export const UI: Record<Locale, UiStrings> = {
       title: 'Projets',
       titleAccent: 'sélectionnés',
       subtitle: 'Trois projets représentatifs de mon travail full stack et front-end.'
+    },
+    blog: {
+      eyebrow: 'Blog',
+      title: 'Derniers',
+      titleAccent: 'articles',
+      subtitle: "Je partage ce que j'apprends sur Java, Angular & l'IA.",
+      readArticle: 'Lire l\'article →'
+    },
+    article: {
+      backToArticles: '← Retour aux articles',
+      backToHome: "← Retour à l'accueil",
+      notFoundTitle: 'Article introuvable',
+      notFoundText: "Cet article n'existe pas ou a été déplacé.",
+      otherArticles: 'Autres articles',
+      share: 'Partager :',
+      copyLink: 'Copier le lien',
+      copied: 'Lien copié !',
+      backToTop: 'Haut'
     },
     education: {
       eyebrow: 'Formation',
@@ -230,6 +260,24 @@ export const UI: Record<Locale, UiStrings> = {
       title: 'Selected',
       titleAccent: 'projects',
       subtitle: 'Three projects that represent my full stack and front-end work.'
+    },
+    blog: {
+      eyebrow: 'Blog',
+      title: 'Latest',
+      titleAccent: 'articles',
+      subtitle: 'I share what I learn about Java, Angular & AI.',
+      readArticle: 'Read article →'
+    },
+    article: {
+      backToArticles: '← Back to articles',
+      backToHome: '← Back to home',
+      notFoundTitle: 'Article not found',
+      notFoundText: 'This article does not exist or has been moved.',
+      otherArticles: 'Other articles',
+      share: 'Share:',
+      copyLink: 'Copy link',
+      copied: 'Link copied!',
+      backToTop: 'Top'
     },
     education: {
       eyebrow: 'Education',
