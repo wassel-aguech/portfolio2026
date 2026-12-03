@@ -1,33 +1,15 @@
 import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar.component';
-import { HeroComponent } from './components/hero.component';
-import { AboutComponent } from './components/about.component';
-import { SkillsComponent } from './components/skills.component';
-import { ExperienceComponent } from './components/experience.component';
-import { ProjectsComponent } from './components/projects.component';
-import { BlogComponent } from './components/blog.component';
-import { ContactComponent } from './components/contact.component';
 import { FooterComponent } from './components/footer.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    NavbarComponent, HeroComponent, AboutComponent, SkillsComponent,
-    ExperienceComponent, ProjectsComponent,
-    BlogComponent, ContactComponent, FooterComponent
-  ],
+  imports: [NavbarComponent, FooterComponent, RouterOutlet],
   template: `
     <app-navbar />
-    <main>
-      <app-hero />
-      <app-about />
-      <app-skills />
-      <app-experience />
-      <app-projects />
-      <app-blog />
-      <app-contact />
-    </main>
+    <router-outlet />
     <app-footer />
   `
 })
