@@ -259,6 +259,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .collapsible > .collapsible-in { overflow:hidden; min-height:0; min-width:0; }
 .collapsible.closed { grid-template-rows:0fr; }
 .show-more { display:none; width:100%; margin-top:14px; }
+.nav-in { transition:height .25s ease; }
+nav.top.scrolled { box-shadow:0 8px 30px rgba(0,0,0,.35); background:rgba(10,14,26,.92); }
+.code-toggle { display:none; width:100%; margin-bottom:12px; }
 .about-btns { display:flex; gap:12px; margin-top:20px; flex-wrap:wrap; }
 .wido > div { display:flex; flex-wrap:wrap; gap:2px 8px; align-items:baseline; }
 @media(max-width:640px){
@@ -268,5 +271,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .skills-grid.limit-mobile:not(.expanded) > *:nth-child(n+7) { display:none; }
   .hero-btns.split .btn { flex:1 1 calc(50% - 6px); }
   .hero-btns.split .hero-mail { flex:1 1 100%; }
+  nav.top.scrolled .nav-in { height:56px; }
+  .code-toggle { display:inline-flex; }
+  .hero-btns.social { flex-wrap:nowrap; }
+  .hero-btns.social .btn { flex:1 1 0; min-width:0; padding:12px 8px; }
+  .hero-btns.social .blabel { display:none; }
+  .kpi-row { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(150px,1fr); overflow-x:auto; padding-bottom:6px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .kpi-row::-webkit-scrollbar { display:none; }
+  .kpi-row .kpi { scroll-snap-align:start; }
   .about-btns .btn { flex:1 1 100%; }
 }

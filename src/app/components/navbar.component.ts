@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PROFILE } from '../data/portfolio-data';
 
@@ -7,7 +7,7 @@ import { PROFILE } from '../data/portfolio-data';
   standalone: true,
   imports: [CommonModule],
   template: `
-  <nav class="top">
+  <nav class="top" [class.scrolled]="scrolled">
     <div class="container nav-in">
       <a class="logo" href="#home" (click)="close()">&lt;wassel<span style="color:#00e5a0">.</span><b>dev</b> /&gt;</a>
       <div class="links">
@@ -45,6 +45,8 @@ import { PROFILE } from '../data/portfolio-data';
 export class NavbarComponent {
   p = PROFILE;
   isOpen = false;
+  scrolled = false;
+  @HostListener('window:scroll') onScroll() { this.scrolled = window.scrollY > 24; }
   toggle() { this.isOpen = !this.isOpen; }
   close() { this.isOpen = false; }
 }

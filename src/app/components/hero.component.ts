@@ -19,10 +19,10 @@ import { PROFILE } from '../data/portfolio-data';
           <a class="btn btn-primary" href="#projects">View My Work →</a>
           <a class="btn btn-ghost" href="#contact">📩 Contact Me</a>
         </div>
-        <div class="hero-btns split" style="margin-top:12px">
-          <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.github" target="_blank" rel="noopener">💻 GitHub</a>
-          <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.linkedin" target="_blank" rel="noopener">💼 LinkedIn</a>
-          <a class="btn btn-ghost hero-mail" style="padding:9px 16px" [href]="'mailto:'+p.email">✉️ {{ p.email }}</a>
+        <div class="hero-btns split social" style="margin-top:12px">
+          <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.github" target="_blank" rel="noopener" aria-label="GitHub">💻 <span class="blabel">GitHub</span></a>
+          <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn">💼 <span class="blabel">LinkedIn</span></a>
+          <a class="btn btn-ghost hero-mail" style="padding:9px 16px" [href]="'mailto:'+p.email" aria-label="Email">✉️ <span class="blabel">{{ p.email }}</span></a>
         </div>
         <div class="chips">
           <span class="chip">☕ Java</span>
@@ -32,6 +32,9 @@ import { PROFILE } from '../data/portfolio-data';
           <span class="chip">🤖 AI-Assisted</span>
         </div>
       </div>
+      <div>
+      <button class="btn btn-ghost code-toggle" (click)="codeOpen=!codeOpen" [attr.aria-expanded]="codeOpen">{{ codeOpen ? 'Masquer le code ▲' : 'Voir le code ▼' }}</button>
+      <div class="collapsible" [class.closed]="!codeOpen"><div class="collapsible-in">
       <div class="code-win">
         <div class="code-head"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
         <pre><span class="c-c">// full-stack developer profile</span>
@@ -45,6 +48,8 @@ import { PROFILE } from '../data/portfolio-data';
   &#125;
 &#125;;</pre>
       </div>
+      </div></div>
+      </div>
     </div>
     <div class="kpi-row">
       <div class="card kpi"><strong>2+ yrs</strong><span>Experience</span></div>
@@ -55,4 +60,4 @@ import { PROFILE } from '../data/portfolio-data';
   </header>
   `
 })
-export class HeroComponent { p = PROFILE; }
+export class HeroComponent { p = PROFILE; codeOpen = typeof window !== 'undefined' ? window.innerWidth > 640 : true; }
