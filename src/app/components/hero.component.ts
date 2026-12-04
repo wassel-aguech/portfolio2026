@@ -15,14 +15,14 @@ import { PROFILE } from '../data/portfolio-data';
         <p class="mono" style="color:#00e5a0;margin:18px 0 8px">👋 Hello, I'm</p>
         <h1>{{ p.name }}<br><span class="grad">{{ p.role }}</span></h1>
         <p class="sub" style="margin:18px 0">{{ p.tagline }}. I build fast, secure & scalable web apps — from REST APIs to pixel-perfect Angular UIs, shipped with Docker.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px">
+        <div class="hero-btns">
           <a class="btn btn-primary" href="#projects">View My Work →</a>
           <a class="btn btn-ghost" href="#contact">📩 Contact Me</a>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-          <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.github" target="_blank">💻 GitHub</a>
-          <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.linkedin" target="_blank">💼 LinkedIn</a>
-          <a class="btn btn-ghost" style="padding:9px 16px" [href]="'mailto:'+p.email">✉️ {{ p.email }}</a>
+        <div class="hero-btns" style="margin-top:12px">
+          <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.github" target="_blank" rel="noopener">💻 GitHub</a>
+          <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.linkedin" target="_blank" rel="noopener">💼 LinkedIn</a>
+          <a class="btn btn-ghost hero-mail" style="padding:9px 16px" [href]="'mailto:'+p.email">✉️ {{ p.email }}</a>
         </div>
         <div class="chips">
           <span class="chip">☕ Java</span>
