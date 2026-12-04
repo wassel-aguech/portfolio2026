@@ -18,7 +18,7 @@ import { PROFILE } from '../data/portfolio-data';
         <p style="color:#9aa3c7;margin-top:12px">I use AI-assisted development to ship faster without sacrificing quality: better tests, better docs, better UX. When I'm not coding, I'm learning system design or contributing to open source.</p>
         <div class="chips"><span class="chip">📍 {{ p.location }}</span><span class="chip blue">✉️ {{ p.email }}</span></div>
         <div class="about-btns">
-          <a class="btn btn-primary" href="#contact">Download CV 📄</a>
+          <a class="btn btn-primary" href="assets/CV_Wassel_Aguech_FR.pdf" download="CV_Wassel_Aguech_FR.pdf">Download CV 📄</a>
           <a class="btn btn-ghost" [href]="p.github" target="_blank">GitHub</a>
           <a class="btn btn-ghost" [href]="p.linkedin" target="_blank">LinkedIn</a>
         </div>

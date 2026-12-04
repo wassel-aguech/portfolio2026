@@ -54,9 +54,6 @@ import { UI } from '../i18n/translations';
     </div>
   </section>
 
-  <!-- Back to top auto -->
-  <button *ngIf="showTop" (click)="scrollTop()" [attr.aria-label]="ui().article.backToTop"
-    style="position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(0,229,160,.4);background:#0b1020;color:#00e5a0;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);z-index:50">↑</button>
   `
 })
 export class ArticleDetailsComponent implements OnInit, OnDestroy {
