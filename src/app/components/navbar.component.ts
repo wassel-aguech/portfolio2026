@@ -1,3 +1,4 @@
+import { TranslationService } from '../i18n/translation.service';
 import { Component, HostListener, OnDestroy, OnInit, inject } from '@angular/core';
 import { CommonModule, DOCUMENT } from '@angular/common';
 import { Router } from '@angular/router';
@@ -14,24 +15,31 @@ import { PROFILE } from '../data/portfolio-data';
         wassel<span>.</span>dev
       </a>
 
-      <nav class="nb-links" aria-label="Main navigation">
+      <nav class="nb-links" [attr.aria-label]="ui().nav.main">
         <a *ngFor="let s of sections"
            [href]="'#' + s.id"
            [class.active]="active === s.id"
-           (click)="goTo($event, s.id)">{{ s.label }}</a>
+           (click)="goTo($event, s.id)">{{ ui().nav[s.id] }}</a>
       </nav>
 
       <div class="nb-actions">
         <a class="nb-social" [href]="p.github" target="_blank" rel="noopener">GitHub</a>
         <a class="nb-social" [href]="p.linkedin" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="nb-cta" href="#contact" (click)="goTo($event, 'contact')">Hire Me</a>
+        <button type="button" class="nb-lang" (click)="i18n.toggle()"
+                [attr.aria-label]="ui().nav.language" [title]="ui().nav.language">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+          </svg>
+          {{ i18n.locale() | uppercase }}
+        </button>
+        <a class="nb-cta" href="#contact" (click)="goTo($event, 'contact')">{{ ui().nav.hire }}</a>
 
         <button type="button" class="nb-burger"
                 [class.open]="menuOpen"
                 (click)="toggleMenu()"
                 [attr.aria-expanded]="menuOpen"
                 aria-controls="nb-menu"
-                [attr.aria-label]="menuOpen ? 'Close menu' : 'Open menu'">
+                [attr.aria-label]="menuOpen ? ui().nav.close : ui().nav.menu">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -40,7 +48,7 @@ import { PROFILE } from '../data/portfolio-data';
 
   <div class="nb-overlay" [class.open]="menuOpen" (click)="closeMenu()"></div>
 
-  <nav id="nb-menu" class="nb-menu" [class.open]="menuOpen" aria-label="Mobile navigation">
+  <nav id="nb-menu" class="nb-menu" [class.open]="menuOpen" [attr.aria-label]="ui().nav.mobile">
     <a *ngFor="let s of sections; let i = index"
        class="nb-item"
        [href]="'#' + s.id"
@@ -48,7 +56,7 @@ import { PROFILE } from '../data/portfolio-data';
        [style.transition-delay]="menuOpen ? (i * 40) + 'ms' : '0ms'"
        (click)="goTo($event, s.id)">
       <small>0{{ i + 1 }}</small>
-      <span>{{ s.label }}</span>
+      <span>{{ ui().nav[s.id] }}</span>
       <i aria-hidden="true">→</i>
     </a>
 
@@ -105,6 +113,13 @@ import { PROFILE } from '../data/portfolio-data';
     .nb-social { color: #e6e9f2; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); }
     .nb-social:hover { border-color: var(--accent); }
     .nb-cta { color: #06121a; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+
+    .nb-lang {
+      display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 10px; cursor: pointer;
+      border-radius: 10px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05);
+      color: #fff; font: inherit; font-size: .82rem; font-weight: 700;
+    }
+    .nb-lang:hover { border-color: var(--accent); }
 
     .nb-burger {
       display: none; position: relative; width: 42px; height: 42px; padding: 0; cursor: pointer;
@@ -174,12 +189,24 @@ import { PROFILE } from '../data/portfolio-data';
       }
     }
 
+    @media (max-width: 430px) {
+      .nb-in { gap: 8px; }
+      .nb-actions { gap: 6px; }
+      .nb-cta { padding: 0 10px; font-size: .78rem; }
+    }
+    @media (max-width: 374px) {
+      .nb-actions .nb-cta { display: none; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
     }
   `]
 })
 export class NavbarComponent implements OnInit, OnDestroy {
+  readonly i18n = inject(TranslationService);
+  readonly ui = this.i18n.ui;
+
   private router = inject(Router);
   private doc = inject(DOCUMENT);
 
@@ -188,14 +215,8 @@ export class NavbarComponent implements OnInit, OnDestroy {
   scrolled = false;
   active = '';
 
-  sections = [
-    { id: 'about', label: 'About' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'blog', label: 'Blog' },
-    { id: 'contact', label: 'Contact' },
-  ];
+  readonly sections = (['about', 'skills', 'experience', 'projects', 'blog', 'contact'] as const)
+    .map(id => ({ id }));
 
   ngOnInit() {
     this.onScroll();

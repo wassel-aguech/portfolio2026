@@ -2,46 +2,13 @@ import { Locale } from './locale';
 
 export interface UiStrings {
   meta: { title: string; description: string };
-  nav: {
-    about: string;
-    skills: string;
-    experience: string;
-    projects: string;
-    education: string;
-    contact: string;
-    contactCta: string;
-    language: string;
-    menu: string;
-    close: string;
-  };
-  hero: {
-    available: string;
-    greeting: string;
-    intro: string;
-    viewProjects: string;
-    contactMe: string;
-    downloadCv: string;
-  };
-  about: {
-    eyebrow: string;
-    title: string;
-    titleAccent: string;
-    p1: string;
-    p2: string;
-    whatIDo: string;
-    frontend: string;
-    frontendDesc: string;
-    backend: string;
-    backendDesc: string;
-    devops: string;
-    devopsDesc: string;
-    teaching: string;
-    teachingDesc: string;
-    downloadCv: string;
-  };
-  skills: { eyebrow: string; title: string; titleAccent: string; subtitle: string };
-  experience: { eyebrow: string; title: string; titleAccent: string; subtitle: string };
-  projects: { eyebrow: string; title: string; titleAccent: string; subtitle: string };
+  nav: { about: string; skills: string; experience: string; projects: string; blog: string; contact: string; hire: string; language: string; menu: string; close: string; main: string; mobile: string; };
+  hero: { available: string; greeting: string; intro: string; viewWork: string; contactMe: string; codeComment: string; codeResult: string; years: string; experience: string; projects: string; clients: string; coffee: string; };
+  about: { colon: string; eyebrow: string; title: string; titleAccent: string; iAm: string; basedIn: string; specialize: string; backends: string; frontends: string; p2: string; downloadCv: string; cvFile: string; whatIDo: string; frontendDesc: string; backendDesc: string; devopsDesc: string; ai: string; aiDesc: string; motto: string; };
+  skills: { eyebrow: string; title: string; titleAccent: string; subtitle: string; };
+  experience: { eyebrow: string; title: string; titleAccent: string; };
+  projects: { eyebrow: string; title: string; titleAccent: string; subtitle: string; all: string; demo: string; };
+  common: { collapse: string; showMore: string; showLess: string; showCode: string; hideCode: string; };
   blog: { eyebrow: string; title: string; titleAccent: string; subtitle: string; readArticle: string };
   article: {
     backToArticles: string;
@@ -64,22 +31,8 @@ export interface UiStrings {
     languagesTitle: string;
     current: string;
   };
-  contact: {
-    eyebrow: string;
-    title: string;
-    titleAccent: string;
-    subtitle: string;
-    namePlaceholder: string;
-    emailPlaceholder: string;
-    subjectPlaceholder: string;
-    messagePlaceholder: string;
-    send: string;
-    mailNote: string;
-    contactInfo: string;
-    services: string;
-    servicesList: string;
-  };
-  footer: { rights: string; backToTop: string };
+  contact: { eyebrow: string; title: string; titleAccent: string; subtitle: string; namePlaceholder: string; emailPlaceholder: string; subjectPlaceholder: string; messagePlaceholder: string; send: string; sending: string; thanks: string; sent: string; error: string; defaultSubject: string; info: string; availability: string; emailMe: string; services: string; servicesList: string; };
+  footer: { built: string; backToTop: string; };
 }
 
 export const UI: Record<Locale, UiStrings> = {
@@ -87,65 +40,82 @@ export const UI: Record<Locale, UiStrings> = {
     meta: {
       title: 'Wassel Aguech | Développeur Web Full Stack',
       description:
-        'Portfolio de Wassel Aguech, développeur web full stack spécialisé en Java, Spring Boot et Angular. Basé à Sousse, Tunisie.'
+        'Portfolio de Wassel Aguech, développeur web full stack spécialisé en Java, Spring Boot et Angular. Basé à Tunis, Tunisie.'
     },
     nav: {
-      about: 'À propos',
-      skills: 'Compétences',
-      experience: 'Parcours',
-      projects: 'Projets',
-      education: 'Formation',
-      contact: 'Contact',
-      contactCta: 'Me contacter',
-      language: 'Changer la langue',
-      menu: 'Ouvrir le menu',
-      close: 'Fermer le menu'
+      about: "À propos",
+      skills: "Compétences",
+      experience: "Parcours",
+      projects: "Projets",
+      blog: "Blog",
+      contact: "Contact",
+      hire: "Recrutez-moi",
+      language: "Passer en anglais",
+      menu: "Ouvrir le menu",
+      close: "Fermer le menu",
+      main: "Navigation principale",
+      mobile: "Navigation mobile"
     },
     hero: {
-      available: "Recherche un stage de fin d'études (PFE)",
-      greeting: 'Bonjour, je suis',
-      intro:
-        "Je conçois des API REST sécurisées et des applications web complètes, de la base de données à l'interface.",
-      viewProjects: 'Voir mes projets',
-      contactMe: 'Me contacter',
-      downloadCv: 'Télécharger mon CV'
+      available: "Disponible en freelance et à temps plein",
+      greeting: "Bonjour, je suis",
+      intro: "Je crée des applications web rapides, sécurisées et évolutives, des API REST aux interfaces Angular soignées, livrées avec Docker.",
+      viewWork: "Voir mes projets →",
+      contactMe: "Me contacter",
+      codeComment: "// profil développeur full stack",
+      codeResult: "livraison 2x plus rapide 🚀",
+      years: "2+ ans",
+      experience: "d'expérience",
+      projects: "Projets réalisés",
+      clients: "Clients satisfaits",
+      coffee: "Cafés consommés"
     },
     about: {
-      eyebrow: 'À propos',
-      title: 'Développeur',
-      titleAccent: 'full stack',
-      p1:
-        "Je suis Wassel Aguech, développeur web full stack basé à Sousse. Je travaille principalement avec Java, Spring Boot et Angular, et je conçois des API REST sécurisées avec Spring Security.",
-      p2:
-        "J'ai également enseigné le développement web, ce qui m'a appris à expliquer des notions techniques complexes et à accompagner des projets du début à la livraison. Je m'intéresse à Docker et au développement assisté par IA.",
-      whatIDo: 'Ce que je fais',
-      frontend: 'Front-end',
-      frontendDesc: 'Angular, TypeScript, HTML5, CSS3 et Bootstrap, avec des interfaces responsives.',
-      backend: 'Back-end',
-      backendDesc: 'Spring Boot, Spring Security, API REST et WebSocket, connectés à SQL et NoSQL.',
-      devops: 'DevOps',
-      devopsDesc: 'Docker, Git et GitHub pour livrer et maintenir les applications.',
-      teaching: 'Formation',
-      teachingDesc: 'Animation de formations en développement web et encadrement de projets full stack.',
-      downloadCv: 'Télécharger mon CV'
+      colon: " :",
+      eyebrow: "À propos de moi",
+      title: "Coder avec",
+      titleAccent: "passion et précision",
+      iAm: "Je suis",
+      basedIn: "basé à",
+      specialize: "Je me spécialise dans les back-ends",
+      backends: "et les front-ends",
+      frontends: ", avec Docker pour des déploiements propres.",
+      p2: "J'utilise le développement assisté par IA pour livrer plus vite sans sacrifier la qualité : meilleurs tests, meilleure documentation, meilleure expérience utilisateur. Quand je ne code pas, j'apprends la conception de systèmes ou je contribue à l'open source.",
+      downloadCv: "Télécharger mon CV 📄",
+      cvFile: "CV_Wassel_Aguech_FR.pdf",
+      whatIDo: "Ce que je fais",
+      frontendDesc: "Angular, TypeScript, RxJS, PWA responsive",
+      backendDesc: "Spring Boot, REST, sécurité JWT, JPA",
+      devopsDesc: "Docker, CI/CD, Nginx, déploiement Linux",
+      ai: "Méthode IA",
+      aiDesc: "prompt engineering, revue de code, génération de tests",
+      motto: "code propre • principes SOLID • agile"
     },
     skills: {
-      eyebrow: 'Compétences',
-      title: 'Compétences',
-      titleAccent: 'techniques',
-      subtitle: "Les technologies que j'utilise au quotidien."
+      eyebrow: "Compétences",
+      title: "Arsenal",
+      titleAccent: "technique",
+      subtitle: "Des outils éprouvés que j'utilise au quotidien."
     },
     experience: {
-      eyebrow: 'Expérience',
-      title: 'Parcours',
-      titleAccent: 'professionnel',
-      subtitle: 'Formation, stages et expériences en développement web.'
+      eyebrow: "Expérience",
+      title: "Mon",
+      titleAccent: "parcours"
     },
     projects: {
-      eyebrow: 'Projets',
-      title: 'Projets',
-      titleAccent: 'sélectionnés',
-      subtitle: 'Trois projets représentatifs de mon travail full stack et front-end.'
+      eyebrow: "Projets",
+      title: "Projets",
+      titleAccent: "phares",
+      subtitle: "3 projets réels tirés de mon CV, à filtrer par catégorie.",
+      all: "Tous",
+      demo: "Démo"
+    },
+    common: {
+      collapse: "Replier la section",
+      showMore: "Voir plus ▼",
+      showLess: "Voir moins ▲",
+      showCode: "Voir le code ▼",
+      hideCode: "Masquer le code ▲"
     },
     blog: {
       eyebrow: 'Blog',
@@ -176,90 +146,111 @@ export const UI: Record<Locale, UiStrings> = {
       current: 'En cours'
     },
     contact: {
-      eyebrow: 'Contact',
-      title: 'Travaillons',
-      titleAccent: 'ensemble',
-      subtitle:
-        "Disponible pour un stage de fin d'études, une collaboration ou une opportunité full stack.",
-      namePlaceholder: 'Votre nom *',
-      emailPlaceholder: 'Votre email *',
-      subjectPlaceholder: 'Sujet (par exemple, stage PFE)',
-      messagePlaceholder: 'Votre message...',
-      send: 'Envoyer le message',
-      mailNote: "Votre client mail va s'ouvrir. Vous pouvez aussi écrire directement à",
-      contactInfo: 'Coordonnées',
-      services: 'Ce que je peux faire',
-      servicesList:
-        'Applications web, API REST, interfaces Angular, back-end Spring Boot, Docker et formation.'
+      eyebrow: "Contact",
+      title: "Construisons",
+      titleAccent: "quelque chose de grand",
+      subtitle: "Ouvert au freelance, au temps plein et aux collaborations. Je réponds sous 24 h.",
+      namePlaceholder: "Votre nom *",
+      emailPlaceholder: "Votre e-mail *",
+      subjectPlaceholder: "Type de projet (ex. e-commerce)",
+      messagePlaceholder: "Parlez-moi de votre projet...",
+      send: "Envoyer le message ✉️",
+      sending: "Envoi en cours... ⏳",
+      thanks: "Merci",
+      sent: "Votre message a bien été envoyé.",
+      error: "L'envoi a échoué. Veuillez réessayer.",
+      defaultSubject: "Contact portfolio de",
+      info: "Coordonnées",
+      availability: "Disponible : du lundi au samedi",
+      emailMe: "M'écrire",
+      services: "Services rapides",
+      servicesList: "Pages vitrines • Applications métier • API REST • Déploiement Docker • Correction de bugs • Intégration IA"
     },
     footer: {
-      rights: 'Tous droits réservés.',
-      backToTop: 'Retour en haut'
-    }
+      built: "Créé avec",
+      backToTop: "↑ retour en haut"
+    },
   },
   en: {
     meta: {
       title: 'Wassel Aguech | Full Stack Web Developer',
       description:
-        'Portfolio of Wassel Aguech, full stack web developer specialized in Java, Spring Boot and Angular. Based in Sousse, Tunisia.'
+        'Portfolio of Wassel Aguech, full stack web developer specialized in Java, Spring Boot and Angular. Based in Tunis, Tunisia.'
     },
     nav: {
-      about: 'About',
-      skills: 'Skills',
-      experience: 'Experience',
-      projects: 'Projects',
-      education: 'Education',
-      contact: 'Contact',
-      contactCta: 'Get in touch',
-      language: 'Change language',
-      menu: 'Open menu',
-      close: 'Close menu'
+      about: "About",
+      skills: "Skills",
+      experience: "Experience",
+      projects: "Projects",
+      blog: "Blog",
+      contact: "Contact",
+      hire: "Hire Me",
+      language: "Switch to French",
+      menu: "Open menu",
+      close: "Close menu",
+      main: "Main navigation",
+      mobile: "Mobile navigation"
     },
     hero: {
-      available: 'Looking for a final-year internship (PFE)',
+      available: "Available for freelance & full-time",
       greeting: "Hello, I'm",
-      intro:
-        'I build secure REST APIs and complete web applications, from the database to the interface.',
-      viewProjects: 'View my projects',
-      contactMe: 'Contact me',
-      downloadCv: 'Download my CV'
+      intro: "I build fast, secure & scalable web apps — from REST APIs to pixel-perfect Angular UIs, shipped with Docker.",
+      viewWork: "View My Work →",
+      contactMe: "Contact Me",
+      codeComment: "// full-stack developer profile",
+      codeResult: "2x faster delivery 🚀",
+      years: "2+ yrs",
+      experience: "Experience",
+      projects: "Projects built",
+      clients: "Happy clients",
+      coffee: "Coffee consumed"
     },
     about: {
-      eyebrow: 'About',
-      title: 'Full stack',
-      titleAccent: 'developer',
-      p1:
-        "I'm Wassel Aguech, a full stack web developer based in Sousse. I mainly work with Java, Spring Boot and Angular, and I build secure REST APIs with Spring Security.",
-      p2:
-        "I have also taught web development, which taught me to explain complex technical concepts and guide projects from start to delivery. I'm interested in Docker and AI-assisted development.",
-      whatIDo: 'What I do',
-      frontend: 'Front-end',
-      frontendDesc: 'Angular, TypeScript, HTML5, CSS3 and Bootstrap, with responsive interfaces.',
-      backend: 'Back-end',
-      backendDesc: 'Spring Boot, Spring Security, REST APIs and WebSocket, connected to SQL and NoSQL.',
-      devops: 'DevOps',
-      devopsDesc: 'Docker, Git and GitHub to ship and maintain applications.',
-      teaching: 'Teaching',
-      teachingDesc: 'Web development training and full stack project mentoring.',
-      downloadCv: 'Download my CV'
+      colon: ":",
+      eyebrow: "About Me",
+      title: "Coding with",
+      titleAccent: "passion & precision",
+      iAm: "I'm",
+      basedIn: "based in",
+      specialize: "I specialize in",
+      backends: " backends and",
+      frontends: " frontends, with Docker for clean deployments.",
+      p2: "I use AI-assisted development to ship faster without sacrificing quality: better tests, better docs, better UX. When I'm not coding, I'm learning system design or contributing to open source.",
+      downloadCv: "Download CV 📄",
+      cvFile: "CV_Wassel_Aguech_EN.pdf",
+      whatIDo: "What I do",
+      frontendDesc: "Angular, TypeScript, RxJS, responsive PWA",
+      backendDesc: "Spring Boot, REST, Security JWT, JPA",
+      devopsDesc: "Docker, CI/CD, Nginx, Linux deploy",
+      ai: "AI Workflow",
+      aiDesc: "prompt engineering, code review, test gen",
+      motto: "clean code • solid principles • agile"
     },
     skills: {
-      eyebrow: 'Skills',
-      title: 'Technical',
-      titleAccent: 'skills',
-      subtitle: 'The technologies I use every day.'
+      eyebrow: "Skills",
+      title: "Tech",
+      titleAccent: "arsenal",
+      subtitle: "Battle-tested tools I use daily."
     },
     experience: {
-      eyebrow: 'Experience',
-      title: 'Professional',
-      titleAccent: 'experience',
-      subtitle: 'Training, internships and web development experience.'
+      eyebrow: "Experience",
+      title: "My",
+      titleAccent: "journey"
     },
     projects: {
-      eyebrow: 'Projects',
-      title: 'Selected',
-      titleAccent: 'projects',
-      subtitle: 'Three projects that represent my full stack and front-end work.'
+      eyebrow: "Projects",
+      title: "Featured",
+      titleAccent: "work",
+      subtitle: "3 real projects from my CV — filter by stack.",
+      all: "All",
+      demo: "Demo"
+    },
+    common: {
+      collapse: "Collapse section",
+      showMore: "Show more ▼",
+      showLess: "Show less ▲",
+      showCode: "Show code ▼",
+      hideCode: "Hide code ▲"
     },
     blog: {
       eyebrow: 'Blog',
@@ -290,25 +281,29 @@ export const UI: Record<Locale, UiStrings> = {
       current: 'In progress'
     },
     contact: {
-      eyebrow: 'Contact',
-      title: "Let's work",
-      titleAccent: 'together',
-      subtitle:
-        'Available for a final-year internship, a collaboration or a full stack opportunity.',
-      namePlaceholder: 'Your name *',
-      emailPlaceholder: 'Your email *',
-      subjectPlaceholder: 'Subject (for example, PFE internship)',
-      messagePlaceholder: 'Your message...',
-      send: 'Send message',
-      mailNote: 'Your mail client will open. You can also write directly to',
-      contactInfo: 'Contact details',
-      services: 'What I can do',
-      servicesList:
-        'Web applications, REST APIs, Angular interfaces, Spring Boot back ends, Docker and training.'
+      eyebrow: "Contact",
+      title: "Let's build",
+      titleAccent: "something great",
+      subtitle: "Open for freelance, full-time & collaboration. I reply within 24h.",
+      namePlaceholder: "Your name *",
+      emailPlaceholder: "Your email *",
+      subjectPlaceholder: "Project type (e.g. E-commerce)",
+      messagePlaceholder: "Tell me about your project...",
+      send: "Send Message ✉️",
+      sending: "Sending... ⏳",
+      thanks: "Thank you",
+      sent: "Your message has been sent successfully.",
+      error: "Failed to send your message. Please try again.",
+      defaultSubject: "Portfolio contact from",
+      info: "Contact info",
+      availability: "Available: Mon–Sat",
+      emailMe: "Email me",
+      services: "Quick services",
+      servicesList: "Landing pages • Business apps • REST APIs • Docker deploy • Bug fixes • AI integration"
     },
     footer: {
-      rights: 'All rights reserved.',
-      backToTop: 'Back to top'
-    }
+      built: "Built with",
+      backToTop: "↑ back to top"
+    },
   }
 };

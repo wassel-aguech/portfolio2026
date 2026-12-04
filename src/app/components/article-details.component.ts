@@ -16,9 +16,9 @@ import { UI } from '../i18n/translations';
       <ng-container *ngIf="article; else notFound">
         <a routerLink="/" fragment="blog" style="color:#00e5a0;font-weight:700;text-decoration:none">{{ ui().article.backToArticles }}</a>
         <div style="font-size:3.5rem;margin:20px 0 10px">{{ article.emoji }}</div>
-        <span class="chip purple" style="display:inline-block">{{ article.tag }}</span>
+        <span class="chip purple" style="display:inline-block">{{ i18n.l(article.tag) }}</span>
         <h1 style="margin:14px 0;font-size:2.2rem;line-height:1.2">{{ i18n.l(article.title) }}</h1>
-        <p class="mono" style="color:#9aa3c7;font-size:.9rem">{{ article.date }} • {{ i18n.l(article.read) }}</p>
+        <p class="mono" style="color:#9aa3c7;font-size:.9rem">{{ i18n.l(article.date) }} • {{ i18n.l(article.read) }}</p>
         <p style="color:#c5cbe8;font-size:1.1rem;margin:18px 0;padding:16px;border-left:3px solid #00e5a0;background:rgba(0,229,160,.07);border-radius:0 12px 12px 0">
           {{ i18n.l(article.excerpt) }}
         </p>

@@ -1,5 +1,6 @@
+import { TranslationService } from '../i18n/translation.service';
 
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { PROFILE } from '../data/portfolio-data';
@@ -14,15 +15,12 @@ import { PROFILE } from '../data/portfolio-data';
 
       <div class="sec-head">
         <div class="badge">
-          <span class="dot"></span> Contact
+          <span class="dot"></span> {{ ui().contact.eyebrow }}
         </div>
 
-        <h2>Let's build <span>something great</span></h2>
+        <h2>{{ ui().contact.title }} <span>{{ ui().contact.titleAccent }}</span></h2>
 
-        <p class="sub">
-          Open for freelance, full-time & collaboration.
-          I reply within 24h.
-        </p>
+        <p class="sub">{{ ui().contact.subtitle }}</p>
       </div>
 
       <div class="grid2">
@@ -38,7 +36,7 @@ import { PROFILE } from '../data/portfolio-data';
             name="name"
             [(ngModel)]="model.name"
             required
-            placeholder="Your name *"
+            [placeholder]="ui().contact.namePlaceholder"
           />
 
           <input
@@ -47,13 +45,13 @@ import { PROFILE } from '../data/portfolio-data';
             required
             type="email"
             email
-            placeholder="Your email *"
+            [placeholder]="ui().contact.emailPlaceholder"
           />
 
           <input
             name="subject"
             [(ngModel)]="model.subject"
-            placeholder="Project type (e.g. E-commerce)"
+            [placeholder]="ui().contact.subjectPlaceholder"
           />
 
           <textarea
@@ -61,7 +59,7 @@ import { PROFILE } from '../data/portfolio-data';
             [(ngModel)]="model.message"
             required
             rows="5"
-            placeholder="Tell me about your project..."
+            [placeholder]="ui().contact.messagePlaceholder"
           ></textarea>
 
           <!-- SEND BUTTON -->
@@ -71,11 +69,11 @@ import { PROFILE } from '../data/portfolio-data';
             [disabled]="isSending || f.invalid"
           >
             <ng-container *ngIf="!isSending">
-              Send Message ✉️
+              {{ ui().contact.send }}
             </ng-container>
 
             <ng-container *ngIf="isSending">
-              Sending... ⏳
+              {{ ui().contact.sending }}
             </ng-container>
           </button>
 
@@ -85,17 +83,17 @@ import { PROFILE } from '../data/portfolio-data';
             style="color:#00e5a0;font-weight:600;margin-top:15px"
             role="status"
           >
-            ✅ Thank you {{ sentName }}!
-            Your message has been sent successfully.
+            ✅ {{ ui().contact.thanks }} {{ sentName }} !
+            {{ ui().contact.sent }}
           </p>
 
           <!-- ERROR MESSAGE -->
           <p
-            *ngIf="errorMessage"
+            *ngIf="failed"
             style="color:#ff6464;font-weight:600;margin-top:15px"
             role="alert"
           >
-            ❌ {{ errorMessage }}
+            ❌ {{ ui().contact.error }}
           </p>
 
         </form>
@@ -103,7 +101,7 @@ import { PROFILE } from '../data/portfolio-data';
         <!-- CONTACT INFORMATION -->
         <div class="card">
 
-          <h3>📬 Contact info</h3>
+          <h3>📬 {{ ui().contact.info }}</h3>
 
           <p style="color:#9aa3c7;margin:10px 0">
             ✉️
@@ -115,10 +113,10 @@ import { PROFILE } from '../data/portfolio-data';
             </a>
 
             <br>
-            📍 {{ p.location }}
+            📍 {{ i18n.l(p.location) }}
 
             <br>
-            🕐 Available: Mon–Sat
+            🕐 {{ ui().contact.availability }}
           </p>
 
           <div class="chips">
@@ -148,19 +146,16 @@ import { PROFILE } from '../data/portfolio-data';
               [href]="'mailto:'+p.email"
               style="text-decoration:none"
             >
-              ✉️ Email me
+              ✉️ {{ ui().contact.emailMe }}
             </a>
 
           </div>
 
           <hr style="border:0;border-top:1px solid rgba(255,255,255,.1);margin:18px 0">
 
-          <h4>⚡ Quick services</h4>
+          <h4>⚡ {{ ui().contact.services }}</h4>
 
-          <p style="color:#9aa3c7">
-            Landing pages • Business apps • REST APIs •
-            Docker deploy • Bug fixes • AI integration
-          </p>
+          <p style="color:#9aa3c7">{{ ui().contact.servicesList }}</p>
 
         </div>
 
@@ -170,6 +165,9 @@ import { PROFILE } from '../data/portfolio-data';
   `
 })
 export class ContactComponent {
+  readonly i18n = inject(TranslationService);
+  readonly ui = this.i18n.ui;
+
 
   p = PROFILE;
 
@@ -189,7 +187,7 @@ export class ContactComponent {
   isSending = false;
   sent = false;
   sentName = '';
-  errorMessage = '';
+  failed = false;
 
   // Send email
   async send(): Promise<void> {
@@ -205,7 +203,7 @@ export class ContactComponent {
 
     this.isSending = true;
     this.sent = false;
-    this.errorMessage = '';
+    this.failed = false;
 
     const clientName = this.model.name.trim();
 
@@ -214,7 +212,7 @@ export class ContactComponent {
       name: clientName,
       email: this.model.email.trim(),
       subject: this.model.subject.trim() ||
-        `Portfolio contact from ${clientName}`,
+        `${this.ui().contact.defaultSubject} ${clientName}`,
       message: this.model.message.trim(),
       from_name: 'Wassel.dev Portfolio'
     };
@@ -257,10 +255,7 @@ export class ContactComponent {
 
       console.error('Web3Forms error:', error);
 
-      this.errorMessage =
-        error instanceof Error
-          ? error.message
-          : 'Something went wrong. Please try again.';
+      this.failed = true;
 
     } finally {
 
