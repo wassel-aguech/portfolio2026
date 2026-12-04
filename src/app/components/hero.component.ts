@@ -19,7 +19,7 @@ import { PROFILE } from '../data/portfolio-data';
           <a class="btn btn-primary" href="#projects">View My Work →</a>
           <a class="btn btn-ghost" href="#contact">📩 Contact Me</a>
         </div>
-        <div class="hero-btns" style="margin-top:12px">
+        <div class="hero-btns split" style="margin-top:12px">
           <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.github" target="_blank" rel="noopener">💻 GitHub</a>
           <a class="btn btn-ghost" style="padding:9px 16px" [href]="p.linkedin" target="_blank" rel="noopener">💼 LinkedIn</a>
           <a class="btn btn-ghost hero-mail" style="padding:9px 16px" [href]="'mailto:'+p.email">✉️ {{ p.email }}</a>

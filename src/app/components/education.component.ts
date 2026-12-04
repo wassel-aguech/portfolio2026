@@ -12,8 +12,10 @@ import { TranslationService } from '../i18n/translation.service';
           <div class="badge"><span class="dot"></span> {{ ui().education.eyebrow }}</div>
           <h2>{{ ui().education.title }} <span>{{ ui().education.titleAccent }}</span></h2>
           <p class="sub">{{ ui().education.subtitle }}</p>
+          <button class="sec-toggle" (click)="open=!open" [attr.aria-expanded]="open" aria-label="Replier la section"><span class="chev">▾</span></button>
         </div>
 
+        <div class="collapsible" [class.closed]="!open"><div class="collapsible-in">
         <div class="edu-grid">
           <div class="card">
             <h3>{{ ui().education.educationTitle }}</h3>
@@ -54,11 +56,13 @@ import { TranslationService } from '../i18n/translation.service';
             }
           </div>
         </div>
+        </div></div>
       </div>
     </section>
   `
 })
 export class EducationComponent {
+  open = true;
   readonly education = EDUCATION;
   readonly certifications = CERTIFICATIONS;
   readonly languages = LANGUAGES;

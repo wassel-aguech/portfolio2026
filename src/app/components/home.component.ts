@@ -23,6 +23,7 @@ import { EducationComponent } from './education.component';
       <app-skills />
       <app-experience />
       <app-projects />
+      <app-education />
       <app-blog />
       <app-contact />
     </main>

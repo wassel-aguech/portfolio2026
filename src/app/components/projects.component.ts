@@ -10,7 +10,8 @@ import { PROJECTS } from '../data/portfolio-data';
   <section id="projects" style="background:rgba(255,255,255,.02);border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07)">
   <div class="container">
     <div class="sec-head"><div class="badge"><span class="dot"></span> Projects</div>
-    <h2>Featured <span>work</span></h2><p class="sub">3 real projects from my CV — filter by stack.</p></div>
+    <h2>Featured <span>work</span></h2><p class="sub">3 real projects from my CV — filter by stack.</p><button class="sec-toggle" (click)="open=!open" [attr.aria-expanded]="open" aria-label="Replier la section"><span class="chev">▾</span></button></div>
+    <div class="collapsible" [class.closed]="!open"><div class="collapsible-in">
     <div class="filter-row">
       <button *ngFor="let c of cats" [class.active]="filter===c" (click)="filter=c">{{ c }}</button>
     </div>
@@ -27,10 +28,12 @@ import { PROJECTS } from '../data/portfolio-data';
         </div>
       </div>
     </div>
+    </div></div>
   </div></section>
   `
 })
 export class ProjectsComponent {
+  open = true;
   projects = PROJECTS;
   filter = 'All';
   cats = ['All', 'Full-Stack', 'Frontend'];
